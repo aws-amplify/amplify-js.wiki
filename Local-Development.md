@@ -32,6 +32,7 @@ $ cd packages/amazon-cognito-identity-js
 $ yarn link
 $ cd ../your-project-directory/
 $ yarn link amazon-cognito-identity-js
+```
 
 This will ensure you are using the appropriate local link of the package.
 
