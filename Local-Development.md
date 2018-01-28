@@ -25,16 +25,12 @@ $ create-react-native-app myAmplifyApp
 $ cd myAmplifyApp
 $ yarn add ../aws-amplify/packages/aws-amplify-react-native
 ``` 
-If you have an issue with the amazon-cognito-identity-js version not using the correct local one:
+If you are not using CRNA or Expo, you need to link the native module for BigInteger calculations on native devices:
 
 ```
-$ cd packages/amazon-cognito-identity-js
-$ yarn link
-$ cd ../your-project-directory/
-$ yarn link amazon-cognito-identity-js
+$ cd myAmplifyApp
+$ react-native link amazon-cognito-identity-js
 ```
-
-This will ensure you are using the appropriate local link of the package.
 
 To run tests:
 
