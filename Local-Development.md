@@ -9,6 +9,8 @@ $ yarn bootstrap
 $ yarn build --scope aws-amplify
 ```
 
+NOTE: If you are working on packages/aws-amplify-react or other that depend on aws-amplify core and are making changes to both. You will need to update the package dependency of `packages/aws-amplify-react/package.json` to point to `aws-amplify: 'file:../aws-amplify'` then run `yarn build --scope aws-amplify-react`.
+
 This will install all dependencies for all `/packages`. The build command is there because the amazon-cognito-identity-js library requires a build prior to running since other packages depend on it. Yarn workspaces will wire everything up for local dependencies i.e. packages/aws-amplify-react will automatically use packages/aws-amplify without you needing to modify the package.json. Once this is complete you can either `yarn link` from packages/aws-amplify then `yarn add aws-amplify` from your project, or install it locally:
 
 ```
