@@ -1,0 +1,1 @@
+A beta release is published weekly to npm and contains the latest master (unstable) branch. You can install the beta version with `npm install aws-amplify@beta` or `npm install aws-amplify-react@beta`. A two week rolling stable release will then be merged to a stable branch for the corresponding major.minor version i.e. `stable-0.3`, published to npm and frozen.
