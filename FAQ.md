@@ -14,6 +14,11 @@ https://github.com/aws/aws-amplify/issues/803
 
 ## aws-amplify
 
+### Auth
+
+#### How to persist Auth state if not using aws-amplify-react?
+https://github.com/aws/aws-amplify/issues/812
+
 ## aws-amplify-react
 
 ## aws-amplify-react-native
