@@ -21,4 +21,9 @@ https://github.com/aws/aws-amplify/issues/812
 
 ## aws-amplify-react
 
+### Auth
+
+#### Why do Authenticator and withAuthenticator behave inconstently?
+https://github.com/aws/aws-amplify/issues/819
+
 ## aws-amplify-react-native
