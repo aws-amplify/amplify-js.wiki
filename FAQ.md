@@ -16,6 +16,24 @@ https://github.com/aws/aws-amplify/issues/803
 
 ### Auth
 
+#### Will Amplify automatically refresh the session?
+Yes. When you call `Auth.currentSession()`, Amplify will try to get a session from local storage. If the session is not valid or expired, Amplify will refresh the Cognito session automatically with a valid refresh token. The refresh token itself is not refreshed automatically.
+
+#### Will Amplify automatically refresh the AWS credentials?
+Yes, when you call `Auth.currentCredentials()`, it will go through those steps:
+
+For Cognito:
+1. Amplify will first look into the memory to find the credentials
+2. If the credentials exists in the memory and not expired, directly return it.
+3. If not, Amplify will try to get a valid jwt token from current session.
+4. With the valid jwt token Amplify will get a new Credentials for you from Cognito federated identity pool.
+
+For Facebook/Google:
+1. Amplify will first look into the memory to find the credentials
+2. If the credentials exists in the memory and not expired, directly return it.
+3. If not, Amplify will try to get a valid jwt token from Facebook/Google SDK. (only in web)
+4. With the valid jwt token Amplify will get a new Credentials for you from Cognito federated identity pool.
+
 #### How to persist Auth state if not using aws-amplify-react?
 https://github.com/aws/aws-amplify/issues/812
 
