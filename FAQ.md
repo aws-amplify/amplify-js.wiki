@@ -39,6 +39,9 @@ For Facebook/Google:
 #### How to persist Auth state if not using aws-amplify-react?
 https://github.com/aws/aws-amplify/issues/812
 
+#### Is there a way to listen on auth events like `signIn`, `signOut`, `signUp`?
+Yes. https://aws.github.io/aws-amplify/media/hub_guide#listening-authentication-events
+
 ## aws-amplify-react
 
 ### Auth
