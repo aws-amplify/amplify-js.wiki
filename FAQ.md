@@ -19,6 +19,8 @@ https://github.com/aws/aws-amplify/issues/803
 #### Will Amplify automatically refresh the session?
 Yes. When you call `Auth.currentSession()`, Amplify will try to get a session from local storage. If the session is not valid or expired, Amplify will refresh the Cognito session automatically with a valid refresh token. The refresh token itself is not refreshed automatically.
 
+https://github.com/aws/aws-amplify/issues/446
+
 #### Will Amplify automatically refresh the AWS credentials?
 Yes, when you call `Auth.currentCredentials()`, it will go through those steps:
 
