@@ -49,4 +49,8 @@ Yes. https://aws.github.io/aws-amplify/media/hub_guide#listening-authentication-
 #### Why do Authenticator and withAuthenticator behave inconstently?
 https://github.com/aws/aws-amplify/issues/819
 
+#### I'm using Authenticator from aws-amplify-react , however I don't want to force user to login first, some content should be available to user without login. So I only want to show the login screen once user click some action/link.
+
+https://github.com/aws/aws-amplify/issues/924
+
 ## aws-amplify-react-native
