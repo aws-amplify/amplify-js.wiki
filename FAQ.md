@@ -42,6 +42,9 @@ https://github.com/aws/aws-amplify/issues/812
 #### Is there a way to listen on auth events like `signIn`, `signOut`, `signUp`?
 Yes. https://aws.github.io/aws-amplify/media/hub_guide#listening-authentication-events
 
+#### How to get user info created by social login(federarted provider) in user pool?
+https://github.com/aws/aws-amplify/issues/1022
+
 ## aws-amplify-react
 
 ### Auth
