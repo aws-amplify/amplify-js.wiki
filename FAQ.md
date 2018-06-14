@@ -45,6 +45,11 @@ Yes. https://aws.github.io/aws-amplify/media/hub_guide#listening-authentication-
 #### How to get user info created by social login(federarted provider) in user pool?
 https://github.com/aws/aws-amplify/issues/1022
 
+#### How can I get JWT token when using Amplify to get federated users login?
+There are two different ways for users to "sign in" with federated users:
+1. via [Cognito Hosted UI](https://aws.github.io/aws-amplify/media/authentication_guide#using-amazon-cognito-hosted-ui): By this way you are actually mapping those federated users into your Congito Pool as `external` users and you can use `Auth.currentSession()` to get the current session and then get the JWT token like what you do with Cognito users.
+2. via [Federated identities](https://aws.github.io/aws-amplify/media/authentication_guide#enabling-federated-identities): By this way you are actually using the JWT token from Facebook or Google to get you an AWS Credentials from Cognito Federated Identity Pool which is another service from Cognito and has nothing to do with the user pool. So the JWT token cannot be fetched from `session` because in this case you have no `session` but only a `token` from Facebook or Google. `Amplify` will store that token into `Cache` so you can achieve that.
+
 ## aws-amplify-react
 
 ### Auth
