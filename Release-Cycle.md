@@ -1,10 +1,11 @@
-A beta release is published weekly to npm and contains the latest master (unstable) branch. You can install the beta version with:
+An `unstable` release is published with every merged PR and from the `master` branch. This generally occurs at ~5 times per week. You can install the unstable/beta/alpha versions with:
 
 ```js
-$ npm install aws-amplify@beta
-$ npm install aws-amplify-react@beta
-$ npm install aws-amplify-react-native@beta
-$ npm install aws-amplify-angular@beta
+$ npm install aws-amplify@x.x.x-unstable.xx
+$ npm install aws-amplify-react@x.x.x-unstable.xx
+$ npm install aws-amplify-react-native@x.x.x-unstable.xx
+$ npm install aws-amplify-angular@x.x.x-unstable.xx
+
 ```
 
-The [CHANGELOG](https://github.com/aws/aws-amplify/blob/master/CHANGELOG.md) is kept up-to-date with PRs/Features that are next release or previous. A two week rolling stable release will then be merged to a stable branch for the corresponding major.minor version i.e. `stable-0.3`, published to npm and frozen.
+The CHANGELOG for each package is kept up-to-date automatically with [Conventional Commimts](https://conventionalcommits.org/). Please ensure PRs/Features are named appropriately. A two week rolling stable release will then be merged to a stable (release) branch for the corresponding major.minor version.
