@@ -4,7 +4,7 @@
 As more and more modules are introduced into Amplify, it is necessary to modularize the library into smaller pieces so that users could avoid importing unnecessary parts into their app. The goal of this design is to make Amplify modularized and also keep it backward compatible to avoid breaking changes.
 
 ## Architecture
-![](https://github.com/aws/aws-amplify-staging/blob/master/images/amplify_dependency.png)
+![](https://github.com/aws/aws-amplify/blob/master/docs/media/images/amplify_dependency.png)
 
 Amplify will act as a wrapper around those packages:
 ```
