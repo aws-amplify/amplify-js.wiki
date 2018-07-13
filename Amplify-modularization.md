@@ -98,7 +98,7 @@ const Auth = Amplify.Auth;
 ```
    The error will only be thrown when the user clicks the SignIn button and `@aws-amplify/auth` is not imported.
 
-## how to test locally
+## How to test locally
 * Fork the branch: https://github.com/aws/aws-amplify/tree/version-1.0.0
 * Start the verdaccio, you can follow https://w.amazon.com/bin/view/AWS/Mobile/Amplify/#HRunbooks and search for `use verdaccio`
 * Run:
