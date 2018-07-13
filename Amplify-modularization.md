@@ -97,15 +97,3 @@ const Auth = Amplify.Auth;
     }
 ```
    The error will only be thrown when the user clicks the SignIn button and `@aws-amplify/auth` is not imported.
-
-## How to test locally
-* Fork the branch: https://github.com/aws/aws-amplify/tree/version-1.0.0
-* Start the verdaccio, you can follow https://w.amazon.com/bin/view/AWS/Mobile/Amplify/#HRunbooks and search for `use verdaccio`
-* Run:
-```
-$ yarn && yarn bootstrap
-$ yarn build
-```
-* Now you can build and publish the module to verdaccio you want to test with.
-* You can either use those modularized packages or you can just install `aws-amplify` which will install all the modularized packages.
-* `aws-amplify-react` is now also modularzied so that it doesn't depend on the `aws-amplify` but `@aws-amplify/core`. You would need to import for example: `@aws-amplify/auth` first before you are able to use `withAuthenticator`. Be sure to import those modules prior to `aws-amplify-react`.
