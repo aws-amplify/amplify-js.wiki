@@ -28,7 +28,7 @@ import PubSub from '@aws-amplify/pubsub';
 PubSub.subscribe();
 
 // by using that amplify object
-import { Amplify } from '@aws-amplify/core';
+import Amplify from '@aws-amplify/core';
 
 if (Amplify.PubSub && typeof Amplify.PubSub.subscribe === 'function') {
     Amplify.PubSub.subscribe();
@@ -75,7 +75,7 @@ For now We have aws-amplify-react, aws-amplify-react-native and aws-amplify-angu
 * Define `@aws-amplify/core` as one of the dependencies
 * Export module references from `@aws-amplify/core/Amplify`, for example:
 ```js
-import { Amplify } from '@aws-amplify/core';
+import Amplify from '@aws-amplify/core';
 
 const Auth = Amplify.Auth;
 ```
