@@ -20,6 +20,20 @@ Amplify will act as a wrapper around those packages:
 
 ## Dependencies
 
+When using modular imports, import a library module:
+
+```js
+import PubSub from '@aws-amplify/auth';
+```
+
+instead of the whole library:
+
+```js
+import Amplify from 'aws-amplify';
+```
+
+## Dependencies
+
 We have a class named `Amplify` in the `@aws-amplify/core` which will be the registry table for all the other modules. Modules will register themselves into `Amplify` class when they are loaded and they can reference other modules through this class.
 
 For example:
