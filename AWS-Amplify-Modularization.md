@@ -18,7 +18,7 @@ Amplify will act as a wrapper around those packages:
 @aws-amplify/core
 ```
 
-## Dependencies
+## Usage
 
 When using modular imports, import a library module:
 
