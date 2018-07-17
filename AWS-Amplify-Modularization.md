@@ -26,7 +26,7 @@ When using modular imports, import a library module:
 import PubSub from '@aws-amplify/auth';
 ```
 
-instead of the whole library:
+instead of importing the whole library:
 
 ```js
 import Amplify from 'aws-amplify';
