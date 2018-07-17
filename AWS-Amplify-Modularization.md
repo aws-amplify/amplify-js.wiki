@@ -23,7 +23,7 @@ Amplify will act as a wrapper around those packages:
 When using modular imports, import a library module:
 
 ```js
-import PubSub from '@aws-amplify/auth';
+import Auth from '@aws-amplify/auth';
 ```
 
 instead of importing the whole library:
