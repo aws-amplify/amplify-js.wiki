@@ -134,5 +134,5 @@ As an example, the following test configuration demonstrates a 26% improvement i
 - Both apps are deployed to Amazon CloudFront for distribution.
 - We used Chrome Developer Tools to collect performance metrics. 
 
-![perfomance_results](https://i.imgur.com/FbApFfl.jpg)
+![perfomance_results](https://i.imgur.com/s8wLuDg.png)
 
