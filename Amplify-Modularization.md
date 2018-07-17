@@ -128,11 +128,11 @@ An error will only be thrown when the user clicks the SignIn button and `@aws-am
 
 Based on the results of our benchmark testing; the modular imports improves 'first meaningful paint', the time required for a web page to display its primary content, by 20% to 32%, depending on the categories imported.
 
-Details of the benchmark test:
+As an example, the following test configuration demonstrates a 26% improvement in First Meaningful Paint metric:
 - Sample app was a blank React app using AWS Amplify Authentication category and auth UI components. 
 - Two apps builds were tested and compared; the one with regular AWS Amplify import, and the one with only Authentication category imported with modular imports.
 - Both apps are deployed to Amazon CloudFront for distribution.
 - We used Chrome Developer Tools to collect performance metrics. 
 
-
+![](https://imgur.com/a/XTUaWEW)
 
