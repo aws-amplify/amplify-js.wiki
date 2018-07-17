@@ -123,3 +123,16 @@ When the `@aws-amplify/auth` is not imported, `Auth` would be `null` or `undefin
 ```
 
 An error will only be thrown when the user clicks the SignIn button and `@aws-amplify/auth` is not imported.
+
+## Performance benchmark
+
+Based on the results of our benchmark testing; the modular imports improves 'first meaningful paint', the time required for a web page to display its primary content, by 20% to 32%, depending on the categories imported.
+
+Details of the benchmark test:
+- Sample app was a blank React app using AWS Amplify Authentication category and auth UI components. 
+- Two apps builds were tested and compared; the one with regular AWS Amplify import, and the one with only Authentication category imported with modular imports.
+- Both apps are deployed to Amazon CloudFront for distribution.
+- We used Chrome Developer Tools to collect performance metrics. 
+
+
+
