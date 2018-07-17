@@ -1,7 +1,9 @@
-# Amplify modularization
+# AWS Amplify Modularization
 
 ## Goals
-As more and more modules are introduced into Amplify, it is necessary to modularize the library into smaller pieces so that users could avoid importing unnecessary parts into their app. The goal of this design is to make Amplify modularized and also keep it backward compatible to avoid breaking changes.
+As more and more modules are introduced to AWS Amplify, it became a  necessity to modularize the library into smaller pieces so that users could avoid importing unnecessary parts into their app. The goal of this design is to make AWS Amplify modularized and also keep it backward compatible to avoid breaking changes.
+
+Modular import prevents unnecessary code dependencies are included with the app, and thus decreases the bundle size and enables adding new functionality without the risk of introducing errors related to the unused code.  
 
 ## Architecture
 ![](https://github.com/aws/aws-amplify/blob/master/docs/media/images/amplify_dependency.png)
@@ -17,9 +19,11 @@ Amplify will act as a wrapper around those packages:
 ```
 
 ## Dependencies
-We have a class named `Amplify` in the `@aws-amplify/core` which will be the registry table for all the other module. Modules will register themselves into that class when they are loaded and they can reference other modules through this class.
+
+We have a class named `Amplify` in the `@aws-amplify/core` which will be the registry table for all the other modules. Modules will register themselves into `Amplify` class when they are loaded and they can reference other modules through this class.
 
 For example:
+
 ```js
 @aws-amplify/api/API.ts
 // API has a dependency on PubSub.
@@ -38,6 +42,7 @@ if (Amplify.PubSub && typeof Amplify.PubSub.subscribe === 'function') {
 ```
 
 #### @aws-amplify/core/src/Amplify.js:
+
 ```js
 export default class Amplify {
     private static _modules = [];
@@ -71,16 +76,22 @@ export default instance;
 ```
 
 ## Apply modularized Amplify to other packages
-For now We have aws-amplify-react, aws-amplify-react-native and aws-amplify-angular which provide UI components and HOCs. When using those libraries we will import the whole Amplify library which is not a good practice. The way to make them work with the modularized version of Amplify is to:
+
+We have aws-amplify-react, aws-amplify-react-native and aws-amplify-angular packages which provide UI components and HOCs. In those libraries, importing the whole Amplify library is not a good practice, since we will not benefit from modular imports.
+
+The way to make them work with the modularized version of Amplify is to:
 * Define `@aws-amplify/core` as one of the dependencies
 * Export module references from `@aws-amplify/core/Amplify`, for example:
+
 ```js
 import Amplify from '@aws-amplify/core';
 
 const Auth = Amplify.Auth;
 ```
-  When the `@aws-amplify/auth` is no imported, `Auth` would be `null` or `undefined`
+
+When the `@aws-amplify/auth` is not imported, `Auth` would be `null` or `undefined`
 * Check if the module is imported before using any method from the module:
+
 ```js
 // in aws-amplify-react/src/Auth/SignIn.jsx
     signIn() {
@@ -96,4 +107,5 @@ const Auth = Amplify.Auth;
         });
     }
 ```
-   The error will only be thrown when the user clicks the SignIn button and `@aws-amplify/auth` is not imported.
+
+An error will only be thrown when the user clicks the SignIn button and `@aws-amplify/auth` is not imported.
