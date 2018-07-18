@@ -1,12 +1,12 @@
 Developing local requires yarn with yarn workspaces. In general, when contributing, fork the master branch and clone your fork, then from the root directory run:
 
 ```
-$ git clone git@github.com:aws/aws-amplify
-$ cd aws-amplify
+$ git clone git@github.com:aws-amplify/amplify-js.git
+$ cd amplify-js
 $ yarn config set workspaces-experimental true
 $ yarn
 $ yarn bootstrap
-$ yarn build --scope aws-amplify
+$ yarn build
 ```
 
 NOTE: If you are working on packages/aws-amplify-react or other that depend on aws-amplify core and are making changes to both. You will need to update the package dependency of `packages/aws-amplify-react/package.json` to point to `aws-amplify: 'file:../aws-amplify'` then run `yarn build --scope aws-amplify-react`.
@@ -37,7 +37,7 @@ $ react-native link amazon-cognito-identity-js
 To run tests:
 
 ```
-$ yarn test --scope aws-amplify
+$ yarn test --scope auth
 $ yarn test --scope aws-amplify-react
 ```
 
