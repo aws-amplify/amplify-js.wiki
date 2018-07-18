@@ -132,6 +132,7 @@ As an example, the following test configuration demonstrates a 26% improvement i
 - Sample app was a blank React app using AWS Amplify Authentication category and auth UI components. 
 - Two app builds were tested and compared; one with regular AWS Amplify import, and one with only Authentication category imported with modular imports.
 - Both apps are deployed to Amazon CloudFront for distribution.
+- The script bundles are not compressed or optimized for download.
 - We used Chrome Developer Tools to collect performance metrics. 
 
 ![perfomance_results](https://i.imgur.com/s8wLuDg.png)
