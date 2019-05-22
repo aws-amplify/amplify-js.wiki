@@ -3,7 +3,7 @@ Developing local requires yarn with yarn workspaces. In general, when contributi
 ```
 $ git clone git@github.com:aws-amplify/amplify-js.git
 $ cd amplify-js
-$ yarn config set workspaces-experimental true (only required if using yarn version < 1.0)
+$ yarn config set workspaces-experimental true (only required for yarn version < 1.0)
 $ yarn
 $ yarn bootstrap
 $ yarn build
