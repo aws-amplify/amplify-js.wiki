@@ -8,4 +8,4 @@ $ npm install aws-amplify-angular@x.x.x-unstable.xx
 
 ```
 
-The CHANGELOG for each package is kept up-to-date automatically with [Conventional Commimts](https://conventionalcommits.org/). Please ensure PRs/Features are named appropriately. A two week rolling stable release will then be merged to a stable (release) branch for the corresponding major.minor version.
+The CHANGELOG for each package is kept up-to-date automatically with [Conventional Commits](https://conventionalcommits.org/). Please ensure PRs/Features are named appropriately. A two week rolling stable release will then be merged to a stable (release) branch for the corresponding major.minor version.
