@@ -38,8 +38,8 @@ We have a class named `Amplify` in the `@aws-amplify/core` which will be the reg
 
 For example:
 
+#### @aws-amplify/api/API.ts
 ```js
-@aws-amplify/api/API.ts
 // API has a dependency on PubSub.
 import PubSub from '@aws-amplify/pubsub';
 
