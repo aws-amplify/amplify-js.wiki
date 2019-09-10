@@ -20,13 +20,19 @@ Amplify will act as a wrapper around those packages:
 
 ## Usage
 
-When using modular imports, import a library module:
+First install the modular import you would like to use:
+
+```sh
+npm install @aws-amplify/auth
+```
+
+Then import the library module you would like to use:
 
 ```js
 import Auth from '@aws-amplify/auth';
 ```
 
-instead of importing the whole library:
+Instead of importing the whole library:
 
 ```js
 import Amplify from 'aws-amplify';
