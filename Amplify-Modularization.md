@@ -23,7 +23,7 @@ Amplify will act as a wrapper around those packages:
 First install the modular import you would like to use:
 
 ```sh
-npm install @aws-amplify/auth
+npm install @aws-amplify/auth;
 ```
 
 Then import the library module you would like to use:
