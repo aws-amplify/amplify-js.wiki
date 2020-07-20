@@ -2,9 +2,8 @@ An `unstable` release is published with every merged pull request based on the `
 
 ```js
 $ npm install aws-amplify@x.x.x-unstable.xx
-$ npm install aws-amplify-react@x.x.x-unstable.xx
-$ npm install aws-amplify-react-native@x.x.x-unstable.xx
-$ npm install aws-amplify-angular@x.x.x-unstable.xx
+$ npm install @aws-amplify/ui-react@x.x.x-unstable.xx
+$ npm install aws-amplify-react-native@x.x.x-unstable.xx\
 
 ```
 
