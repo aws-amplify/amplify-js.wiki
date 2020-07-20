@@ -1,76 +1,120 @@
-Developing local requires yarn with yarn workspaces. In general, when contributing, fork the master branch and clone your fork, then from the root directory run:
+# Development Process
+
+Our work is done directly on Github and PR's are sent to the github repo by core team members and contributors. Everyone undergoes the same review process to get their changes into the repo.
+
+## Setting up for local development
+
+This section should get you running with **Amplify JS** and get you familiar with the basics of the codebase. You will need the latest version of [nodejs](https://nodejs.org/en/) on your system and developing locally also requires `yarn` workspaces. You can install it [here](https://classic.yarnpkg.com/en/docs/install#mac-stable).
+
+Start by, [Forking](https://help.github.com/en/github/getting-started-with-github/fork-a-repo) the main branch of [amplify-js](https://github.com/aws-amplify/amplify-js).
 
 ```
-$ git clone git@github.com:aws-amplify/amplify-js.git
+$ git clone git@github.com:[username]/amplify-js.git
 $ cd amplify-js
-$ yarn config set workspaces-experimental true (only required if using yarn version < 1.0)
+
 $ yarn
 $ yarn bootstrap
 $ yarn build
 ```
 
-NOTE: If you are working on packages/aws-amplify-react or other that depend on aws-amplify core and are making changes to both. You will need to update the package dependency of `packages/aws-amplify-react/package.json` to point to `aws-amplify: 'file:../aws-amplify'` then run `yarn build --scope aws-amplify-react`.
+> Note: Make sure to always [sync your fork](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/syncing-a-fork) with main branch of amplify-js
 
-This will install all dependencies for all `/packages`. The build command is there because the amazon-cognito-identity-js library requires a build prior to running since other packages depend on it. Yarn workspaces will wire everything up for local dependencies i.e. packages/aws-amplify-react will automatically use packages/aws-amplify without you needing to modify the package.json. Once this is complete you can either `yarn link` from packages/aws-amplify then `yarn add aws-amplify` from your project, or install it locally:
+## Architecture of the codebase
+
+Amplify JS is a monorepo built with `Yarn` and `Lerna`. All the categories of Amplify live within the `packages` directory in the root. Each category inside packages has its own `src/` and `package.json`.
+
+#### Packages inside Amplify JS
+
+- [core](https://github.com/aws-amplify/amplify-js/tree/main/packages/core)
+- [cache](https://github.com/aws-amplify/amplify-js/tree/main/packages/cache)
+- [auth](https://github.com/aws-amplify/amplify-js/tree/main/packages/auth)
+- [api](https://github.com/aws-amplify/amplify-js/tree/main/packages/api)
+- [analytics](https://github.com/aws-amplify/amplify-js/tree/main/packages/analytics)
+- [storage](https://github.com/aws-amplify/amplify-js/tree/main/packages/storage)
+- [interactions](https://github.com/aws-amplify/amplify-js/tree/main/packages/interactions)
+- [predictions](https://github.com/aws-amplify/amplify-js/tree/main/packages/predictions)
+- [pubsub](https://github.com/aws-amplify/amplify-js/tree/main/packages/pubsub)
+- [datastore](https://github.com/aws-amplify/amplify-js/tree/main/packages/datastore)
+- [pushnotification](https://github.com/aws-amplify/amplify-js/tree/main/packages/pushnotification)
+- [xr](https://github.com/aws-amplify/amplify-js/tree/main/packages/xr)
+- [amplify-ui](https://github.com/aws-amplify/amplify-js/tree/main/packages/amplify-ui)
+- [aws-amplify-react](https://github.com/aws-amplify/amplify-js/tree/main/packages/aws-amplify-react)
+- [aws-amplify-react-native](https://github.com/aws-amplify/amplify-js/tree/main/packages/aws-amplify-react-native)
+- [aws-amplify-angular](https://github.com/aws-amplify/amplify-js/tree/main/packages/aws-amplify-angular)
+- [aws-amplify-vue](https://github.com/aws-amplify/amplify-js/tree/main/packages/aws-amplify-vue)
+- [amplify-ui-components](https://github.com/aws-amplify/amplify-js/tree/main/packages/amplify-ui-components)
+- [amplify-ui-react](https://github.com/aws-amplify/amplify-js/tree/main/packages/amplify-ui-react)
+- [amplify-ui-angular](https://github.com/aws-amplify/amplify-js/tree/main/packages/amplify-ui-angular)
+- [amplify-ui-vue](https://github.com/aws-amplify/amplify-js/tree/main/packages/amplify-ui-vue)
+- [amplify-ui-storybook](https://github.com/aws-amplify/amplify-js/tree/main/packages/amplify-ui-storybook)
+
+### Build step:
 
 ```
-$ create-react-app my-amplify-app
-$ cd my-amplify-app
-$ yarn add ../aws-amplify/packages/aws-amplify
-$ yarn add ../aws-amplify/packages/aws-amplify-react
+$ yarn build // for building all the packages
+$ yarn build --scope @aws-amplify/auth
 ```
 
-The same process applies for React Native
-
-```
-$ create-react-native-app myAmplifyApp
-$ cd myAmplifyApp
-$ yarn add ../aws-amplify/packages/aws-amplify-react-native
-``` 
-If you are not using CRNA or Expo, you need to link the native module for BigInteger calculations on native devices:
-
-```
-$ cd myAmplifyApp
-$ react-native link amazon-cognito-identity-js
-```
-
-To run tests:
+### Testing:
 
 ```
 $ yarn run test --scope @aws-amplify/auth
-$ yarn run test --scope aws-amplify-react
+$ yarn run test --scope @aws-amplify/ui-components
 ```
 
-There is a commit hook that will run the tests prior to committing. Please make sure if you are going to provide a pull request to be sure you include unit tests with your functionality and that all tests are passing.
+> Note: There is a commit hook that will run the tests prior to committing. Please make sure if you are going to provide a pull request to be sure you include unit tests with your functionality and that all tests pass.
 
-## Other tips
+### Test in a local sample app
 
-After cloning & running `yarn bootstrap` / `yarn build` of the whole package, the best way to develop locally is to link the individual package you’re working on and run lerna in watch mode.
+#### Yarn Linking
+The best way to develop locally and test is to link the individual package you’re working on and run lerna in watch mode.
 
-For example if you clone Amplify and you want to make some changes for a PR, you’ll have a sample project and then link it:
+Run watch mode while editing (auth for example):
 
-```sh
-# Run watch mode while editing (auth for example):
+```
 $ npx lerna exec --scope @aws-amplify/auth yarn link
 $ npx lerna exec --scope @aws-amplify/auth yarn build:esm:watch
+```
 
-# Or run the whole library in watch mode if you are working on multiple packages
+Or run the whole library in watch mode if you are working on multiple packages
+
+```
 $ yarn build # Build the whole library
 $ yarn link-all # Make all the packages available to link
 $ yarn build:esm:watch # All packages are building ES6 modules in watch mode
-
-# In you sample project, you can now link specific packages
-$ yarn link aws-amplify @aws-amplify/auth aws-amplify-react
 ```
 
-You’ll also need to ensure tests work if you’re making bug fixes:
+In you sample project, you can now link specific packages
 
-```sh
-yarn build 
-
-# Example working on Hub inside of Core:
-$ npx lerna exec --scope @aws-amplify/core jest
-$ npx lerna exec --scope @aws-amplify/core jest -- -t=Hub --watch
+```
+$ yarn link @aws-amplify/auth
 ```
 
-These tests are only necessary if you’re looking to contribute a PR. If you’re just playing locally you don’t need them. However if you’re contributing a PR for anything other than bug fixes it would be best to validate that first because depending on the scope of the change.
+These tests are only necessary if you’re looking to contribute a Pull Request. If you’re just playing locally you don’t need them. However if you’re contributing a Pull Request for anything other than bug fixes it would be best to validate that first because depending on the scope of the change.
+
+#### Verdaccio
+
+Verdaccio is a lightweight private npm proxy registry built in Node.js. Install [Verdaccio](https://verdaccio.org/docs/en/installation). You can setup veradaccio to publish packages locally to test the changes.
+
+To publish in Verdaccio, start a verdaccio instance and then,
+
+```
+npm set registry http://localhost:4873/
+yarn lerna publish --skip-git --force-publish
+```
+
+To publish a local version of a specific package,
+
+```
+cd packages/<category>
+npm publish --registry http://localhost:4873 (http://localhost:4873/)
+```
+
+Once you are done with Verdaccio, you can reset to npm registry by doing,
+
+```
+npm set registry https://registry.npmjs.com/
+```
+
+
+Check out our Contributing Guidelines for more info - https://github.com/aws-amplify/amplify-js/blob/main/CONTRIBUTING.md
