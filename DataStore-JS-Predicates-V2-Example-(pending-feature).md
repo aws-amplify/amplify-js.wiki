@@ -1,5 +1,3 @@
-# DataStore JS Predicates V2 Example (pending feature)
-
 ## Example
 
 Suppose we’re running a DataStore query to fetch a list of `Post` where the `blog.name` of the comment contains “Bob” and `post.title` is either `contains` “post 2” or `contains` “post 3”.
