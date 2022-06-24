@@ -1,4 +1,4 @@
-An `unstable` release is published with every merged pull request based on the `master` branch. This generally occurs at approximately 5-10 times per week. You can install the unstable/beta/alpha versions with:
+An `unstable` release is published with every merged pull request based on the `main` branch. This generally occurs at approximately 5-10 times per week. You can install the unstable/beta/alpha versions with:
 
 ```js
 $ npm install aws-amplify@x.x.x-unstable.xx
