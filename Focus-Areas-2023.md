@@ -1,5 +1,3 @@
-# Amplify JavaScript Focus Areas 2023
-
 The Amplify JavaScript library is an open source project that makes it simple to connect your frontend web or React Native app to AWS services. We’re sharing these focus areas to provide visibility into our work and the direction we are taking for the rest of 2023. Your feedback is essential to how we prioritize our work, and we may re-prioritize these focus areas based on what is critical to you.
 
 If you have feedback about what we should work on next, you can contact us by either [filing an issue](https://github.com/aws-amplify/amplify-js/issues/new/choose) in our GitHub repository, or using the "thumbs-up" emoji reaction on an issue's first comment. We invite contributions both towards the following themes and in any other areas that are important to you. For more information about becoming a contributor, check out the [AWS Amplify Contributor Program](https://docs.amplify.aws/contribute/).
