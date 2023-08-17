@@ -1,19 +1,5 @@
 This page is to collect links of errors and questions that have been solved or answered.
 
-# Errors
-
-## aws-amplify
-
-## aws-amplify-react
-
-## aws-amplify-react-native
-#### React Native Error: evaluating 'global.TYPED_ARRAY_SUPPORT'
-https://github.com/aws/aws-amplify/issues/803
-
-# Questions
-
-## aws-amplify
-
 ### Auth
 
 #### Will Amplify automatically refresh the session?
@@ -55,16 +41,3 @@ There are two different ways for users to "sign in" with federated users:
 * [Cognito security best practices for web app](https://forums.aws.amazon.com/message.jspa?messageID=757990#757990)
 * [Security / Best Practice for poolData (UserPoolId, ClientId) in a browser JS app](https://github.com/amazon-archives/amazon-cognito-identity-js/issues/312)
 * [Are the Cognito User pool id and Client Id sensitive?](https://stackoverflow.com/a/47865747/194974)
-
-## aws-amplify-react
-
-### Auth
-
-#### Why do Authenticator and withAuthenticator behave inconstently?
-https://github.com/aws/aws-amplify/issues/819
-
-#### I'm using Authenticator from aws-amplify-react , however I don't want to force user to login first, some content should be available to user without login. So I only want to show the login screen once user click some action/link.
-
-https://github.com/aws/aws-amplify/issues/924
-
-## aws-amplify-react-native
