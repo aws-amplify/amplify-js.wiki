@@ -1,1 +1,0 @@
-See our [contributing guide](https://github.com/aws-amplify/amplify-js/blob/main/CONTRIBUTING.md)
