@@ -1,6 +1,10 @@
 ## Overview
 The Amplify JavaScript library is an open source project that makes it simple to connect your frontend web or React Native app to AWS services.
 
+If you want to learn more about what we are focused on, you can visit [this page](https://github.com/aws-amplify/amplify-js/wiki/Focus-Areas-2023).
+
+If you want to contribute to our library, you can visit our [contribution guide](https://github.com/aws-amplify/amplify-js/blob/main/CONTRIBUTING.md).
+
 ## Principles
 First and foremost Amplify exposes to you **WHAT** things do and then **HOW** best to do them. The WHAT is at a functional use case with HOW being an opinionated implementation that you can override with “escape hatches.” This will allow you to have higher velocity and build better applications by focusing less on implementation choices. Secondly, Amplify should be a manifestation of [The Rule of Least Power](https://en.wikipedia.org/wiki/Rule_of_least_power) when developing against AWS. This means it encourages architectural and programmatic best practices and the ability to start quickly. This shows by encouraging certain services (API Gateway usage vs. direct DynamoDB interaction) or certain connection patterns (Circuit breaker, retry counts and throttle up/down).
 
