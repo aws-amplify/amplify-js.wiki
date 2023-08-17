@@ -2,9 +2,6 @@ An `unstable` release is published with every merged pull request based on the `
 
 ```js
 $ npm install aws-amplify@x.x.x-unstable.xx
-$ npm install @aws-amplify/ui-react@x.x.x-unstable.xx
-$ npm install aws-amplify-react-native@x.x.x-unstable.xx\
-
 ```
 
 The CHANGELOG for each package is kept up-to-date automatically with [Conventional Commits](https://conventionalcommits.org/). Please ensure PRs/Features are named appropriately. A two week rolling stable release will then be merged to a stable (release) branch for the corresponding major.minor version.
